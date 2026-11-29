@@ -1,0 +1,6 @@
+[functions.ai-proxy]
+verify_jwt = true
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]

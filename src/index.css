@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Onest', sans-serif;
+  /* Phase 22: 13px type floor. Tailwind's text-xs (12px) now renders 13px app-wide. */
+  --text-xs: 0.8125rem;
+  --radius-md: 0.375rem;
+
+  /* Airtable design language */
+  --color-ink: #181d26;
+  --color-body: #333840;
+  --color-faint: #41454d;
+  --color-hairline: #dddddd;
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f8fafc;
+  --color-surface-strong: #e0e2e6;
+
+  --color-app-bg: #f8fafc;
+
+  --animate-modal-in: modal-in 0.2s ease-out both;
+  --animate-fade-up: fade-up 0.5s ease-out both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modal-in {
+  from {
+    translate: -50% -48%;
+    scale: 0.96;
+    opacity: 0;
+  }
+  to {
+    translate: -50% -50%;
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+/* Phase 14.2 — GLOBAL light/dark theme (D-04).
+   Promoted from Phase 14.1's Dashboard-only dark-scoped data-theme attribute.
+   [data-theme] now lives on <html>, set imperatively by ThemeProvider
+   (src/context/ThemeContext.tsx) — required so Radix Dialog/Tooltip portals that
+   render into document.body still inherit these custom properties.
+
+   Declared OUTSIDE @theme on purpose: @theme values are inlined at Tailwind v4 build
+   time and cannot be runtime-scoped. Consume these from JSX via arbitrary values:
+   text-[var(--ink)], bg-[var(--canvas)], border-[var(--hairline)].
+
+   NAMING WARNING (carried over from 14.1, now global): the --zinc-*, --emerald-*,
+   --orange-*, --blue-*, --amber-*, --rose-*, --violet-*, --purple-* vars below use the SAME NAMES
+   as Tailwind's built-in palette but DIFFERENT VALUES in dark. Never write a bare
+   `bg-zinc-100` / `text-rose-600` utility class anywhere in the app — that resolves to
+   Tailwind's fixed palette and will not theme. Always go through var(). */
+
+[data-theme="light"] {
+  /* Phase 21: fixed category colours, mirrored in src/lib/categoryColors.ts FIXED_CATEGORY_COLORS */
+  --cat-education: #4f46e5;
+  --cat-subscription: #0891b2;
+  --cat-entertainment: #ca8a04;
+  --cat-social: #65a30d;
+  --cat-beauty: #c026d3;
+  --cat-home: #92400e;
+
+  --ink: #181d26;
+  --body: #333840;
+  --faint: #41454d;
+  --hairline: #dddddd;
+  --canvas: #ffffff;
+  --surface-page: #f8fafc;
+  --surface-soft: #f8fafc;
+  --surface-strong: #e0e2e6;
+
+  --zinc-50: #fafafa;
+  --zinc-100: #f4f4f5;
+  --zinc-200: #e4e4e7;
+  --zinc-300: #d4d4d8;
+  --zinc-400: #a1a1aa;
+  --zinc-500: #71717a;
+  --zinc-600: #52525b;
+  --zinc-700: #3f3f46;
+  --zinc-900: #18181b;
+
+  --emerald-50: #ecfdf5;
+  --emerald-100: #d1fae5;
+  --emerald-200: #a7f3d0;
+  --emerald-300: #6ee7b7;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  --emerald-700: #047857;
+  --emerald-800: #065f46;
+  --emerald-900: #064e3b;
+
+  --orange-50: #fff7ed;
+  --orange-100: #ffedd5;
+  --orange-400: #fb923c;
+  --orange-500: #f97316;
+  --orange-600: #ea580c;
+  --orange-700: #c2410c;
+
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+
+  --amber-50: #fffbeb;
+  --amber-100: #fef3c7;
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --amber-700: #b45309;
+
+  --rose-50: #fff1f2;
+  --rose-100: #ffe4e6;
+  --rose-200: #fecdd3;
+  --rose-500: #f43f5e;
+  --rose-600: #e11d48;
+  --rose-700: #be123c;
+
+  --violet-500: #8b5cf6;
+  --violet-600: #7c3aed;
+
+  --cyan-500: #06b6d4;
+  --cyan-600: #0891b2;
+
+  --purple-50: #faf5ff;
+  --purple-100: #f3e8ff;
+  --purple-500: #a855f7;
+  --purple-600: #9333ea;
+  --purple-700: #7e22ce;
+
+  --brand-gradient: linear-gradient(90deg, #059669, #2563eb);
+
+  --income: #059669;
+  --expense: #ea580c;
+  --fund-in: #2563eb;
+  --fund-out: #9333ea;
+  --danger: #e11d48;
+  /* Phase 16 semantic tokens (reusable across pages). Values = the palette shade named in the comment. */
+  --progress-fill: #3f3f46;        /* zinc-700 */
+  --progress-fill-muted: #d4d4d8;  /* zinc-300 */
+  --progress-track: #f4f4f5;       /* zinc-100 */
+  /* Phase 16 R-10/R-20/R-22 FIRE band: --band-fill = green segment fill and Progress %, --band-track = empty segments */
+  --band: #0f3b3a;
+  --band-ink: #f4f7fb;
+  --band-muted: #c4c4cc;
+  --band-track: rgba(255,255,255,.14);
+  --band-fill: #34d399;
+  --destructive: #e11d48;          /* rose-600 */
+  --destructive-hover: #be123c;    /* rose-700 */
+  /* Phase 16 R-1: goal hues = the six Phase 21 --cat-* hues; light uses one shade deeper where the --cat value fails AA on the tinted row. Slot order fixed: 1 education, 2 subscription, 3 entertainment, 4 social, 5 beauty, 6 home. */
+  --goal-1: var(--cat-education);
+  --goal-2: #0e7490;  /* cyan-700; --cat-subscription #0891b2 is ~3.4:1 on the tint */
+  --goal-3: #a16207;  /* yellow-700; --cat-entertainment #ca8a04 ~2.7:1 */
+  --goal-4: #4d7c0f;  /* lime-700; --cat-social #65a30d ~2.9:1 */
+  --goal-5: #a21caf;  /* fuchsia-700; --cat-beauty #c026d3 ~4.2:1 */
+  --goal-6: var(--cat-home);
+  --goal-1-tint: color-mix(in srgb, var(--goal-1) 4%, transparent);
+  --goal-2-tint: color-mix(in srgb, var(--goal-2) 4%, transparent);
+  --goal-3-tint: color-mix(in srgb, var(--goal-3) 4%, transparent);
+  --goal-4-tint: color-mix(in srgb, var(--goal-4) 4%, transparent);
+  --goal-5-tint: color-mix(in srgb, var(--goal-5) 4%, transparent);
+  --goal-6-tint: color-mix(in srgb, var(--goal-6) 4%, transparent);
+  --goal-1-track: color-mix(in srgb, var(--goal-1) 15%, transparent);
+  --goal-2-track: color-mix(in srgb, var(--goal-2) 15%, transparent);
+  --goal-3-track: color-mix(in srgb, var(--goal-3) 15%, transparent);
+  --goal-4-track: color-mix(in srgb, var(--goal-4) 15%, transparent);
+  --goal-5-track: color-mix(in srgb, var(--goal-5) 15%, transparent);
+  --goal-6-track: color-mix(in srgb, var(--goal-6) 15%, transparent);
+
+
+  --shadow-glow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+  --text-on-brand: #ffffff;
+  --radius-md: 0.375rem;
+}
+
+[data-theme="dark"] {
+  /* Phase 21: fixed category colours, mirrored in src/lib/categoryColors.ts FIXED_CATEGORY_COLORS */
+  --cat-education: #818cf8;
+  --cat-subscription: #22d3ee;
+  --cat-entertainment: #facc15;
+  --cat-social: #a3e635;
+  --cat-beauty: #e879f9;
+  --cat-home: #d6a36b;
+
+  /* Values ported verbatim from Phase 14.1's Dashboard-only dark-scoped block —
+     already shipped and human-verified. Do not restyle them in this phase.
+     Additions below the 14.1 set: --surface-soft (14.1 had no dark equivalent) and the
+     extended --emerald/orange/blue/amber/rose/violet scales (see Task 2). */
+  --ink: #f4f7fb;
+  --body: #b9c4d3;
+  --faint: #7f93ad;
+  --hairline: rgba(255,255,255,.14);
+  --canvas: #0d1420;
+  --surface-page: #05080c;
+  --surface-soft: rgba(255,255,255,.04);
+  --surface-strong: rgba(255,255,255,.08);
+
+  --zinc-50: rgba(255,255,255,.04);
+  --zinc-100: rgba(255,255,255,.07);
+  --zinc-200: rgba(255,255,255,.10);
+  --zinc-300: rgba(255,255,255,.16);
+  --zinc-400: #5c6f88;
+  --zinc-500: #7f93ad;
+  --zinc-600: #9fb0c6;
+  --zinc-700: #c4cede;
+  --zinc-900: #f4f7fb;
+
+  /* Extended palette scales (Phase 14.2). Derivation rule, applied mechanically —
+     do not hand-tune:
+       · shades 50/100/200/300 (pale tints in light) -> color-mix of the approved 14.1
+         dark family anchor at 10/14/20/28% over transparent, matching 14.1's
+         low-alpha-overlay idiom for tinted surfaces on a dark canvas.
+       · shades 400/500/600 (mid) -> the approved 14.1 dark family anchor itself.
+       · shades 700/800/900 (deep text/hover in light) -> the next LIGHTER Tailwind shade,
+         because "deep ink on a pale tint" inverts to "pale ink on a deep tint" in dark.
+     Light-mode values for these same vars are the exact Tailwind defaults, so light
+     rendering is byte-identical to pre-migration. */
+  --emerald-50: color-mix(in srgb, #34d399 10%, transparent);
+  --emerald-100: color-mix(in srgb, #34d399 14%, transparent);
+  --emerald-200: color-mix(in srgb, #34d399 20%, transparent);
+  --emerald-300: color-mix(in srgb, #34d399 28%, transparent);
+  --emerald-400: #34d399;
+  --emerald-500: #22e0a8;
+  --emerald-600: #10b981;
+  --emerald-700: #34d399;
+  --emerald-800: #6ee7b7;
+  --emerald-900: #a7f3d0;
+
+  --orange-50: color-mix(in srgb, #fb923c 10%, transparent);
+  --orange-100: color-mix(in srgb, #fb923c 14%, transparent);
+  --orange-400: #fb923c;
+  --orange-500: #fb923c;
+  --orange-600: #fb923c;
+  --orange-700: #fdba74;
+
+  --blue-50: color-mix(in srgb, #60a5fa 10%, transparent);
+  --blue-100: color-mix(in srgb, #60a5fa 14%, transparent);
+  --blue-500: #60a5fa;
+  --blue-600: #60a5fa;
+  --blue-700: #93c5fd;
+
+  --amber-50: color-mix(in srgb, #fbbf24 10%, transparent);
+  --amber-100: color-mix(in srgb, #fbbf24 14%, transparent);
+  --amber-400: #fbbf24;
+  --amber-500: #fbbf24;
+  --amber-600: #fbbf24;
+  --amber-700: #fcd34d;
+
+  --rose-50: color-mix(in srgb, #fb7185 10%, transparent);
+  --rose-100: color-mix(in srgb, #fb7185 14%, transparent);
+  --rose-200: color-mix(in srgb, #fb7185 20%, transparent);
+  --rose-500: #fb7185;
+  --rose-600: #fb7185;
+  --rose-700: #fda4af;
+
+  --violet-500: #a78bfa;
+  --violet-600: #a78bfa;
+
+  --cyan-500: #22d3ee;
+  --cyan-600: #22d3ee;
+
+  --purple-50: color-mix(in srgb, #c084fc 10%, transparent);
+  --purple-100: color-mix(in srgb, #c084fc 14%, transparent);
+  --purple-500: #c084fc;
+  --purple-600: #c084fc;
+  --purple-700: #d8b4fe;
+
+  --brand-gradient: linear-gradient(90deg, #34d399, #60a5fa);
+
+  --income: #34d399;
+  --expense: #fb923c;
+  --fund-in: #60a5fa;
+  --fund-out: #c084fc;
+  --danger: #fb7185;
+  /* Phase 16 semantic tokens. Values = this block's palette shade named in the comment. */
+  --progress-fill: #c4cede;                    /* zinc-700 */
+  --progress-fill-muted: rgba(255,255,255,.16); /* zinc-300 */
+  --progress-track: rgba(255,255,255,.07);     /* zinc-100 */
+  /* Phase 16 R-10/R-20/R-22 FIRE band: --band-fill = green segment fill and Progress %, --band-track = empty segments */
+  --band: #0d2f2f;
+  --band-ink: #f4f7fb;
+  --band-muted: #c4c4cc;
+  --band-track: rgba(255,255,255,.14);
+  --band-fill: #34d399;
+  --destructive: #fb7185;                      /* rose-600 */
+  --destructive-hover: #fda4af;                /* rose-700 */
+  /* Phase 16 R-1: goal hues = the six Phase 21 --cat-* hues (dark values used unchanged). Slot order fixed: 1 education, 2 subscription, 3 entertainment, 4 social, 5 beauty, 6 home. */
+  --goal-1: var(--cat-education);
+  --goal-2: var(--cat-subscription);
+  --goal-3: var(--cat-entertainment);
+  --goal-4: var(--cat-social);
+  --goal-5: var(--cat-beauty);
+  --goal-6: var(--cat-home);
+  --goal-1-tint: color-mix(in srgb, var(--goal-1) 8%, transparent);
+  --goal-2-tint: color-mix(in srgb, var(--goal-2) 8%, transparent);
+  --goal-3-tint: color-mix(in srgb, var(--goal-3) 8%, transparent);
+  --goal-4-tint: color-mix(in srgb, var(--goal-4) 8%, transparent);
+  --goal-5-tint: color-mix(in srgb, var(--goal-5) 8%, transparent);
+  --goal-6-tint: color-mix(in srgb, var(--goal-6) 8%, transparent);
+  --goal-1-track: color-mix(in srgb, var(--goal-1) 20%, transparent);
+  --goal-2-track: color-mix(in srgb, var(--goal-2) 20%, transparent);
+  --goal-3-track: color-mix(in srgb, var(--goal-3) 20%, transparent);
+  --goal-4-track: color-mix(in srgb, var(--goal-4) 20%, transparent);
+  --goal-5-track: color-mix(in srgb, var(--goal-5) 20%, transparent);
+  --goal-6-track: color-mix(in srgb, var(--goal-6) 20%, transparent);
+
+
+  --shadow-glow: 0 1px 0 rgba(255,255,255,.06) inset, 0 12px 28px rgba(0,0,0,.55);
+  --text-on-brand: #06110d;
+  --radius-md: 0.375rem;
+}
+
+/* Phase 18: iOS Safari zooms the page when focusing an input under 16px. */
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px; }
+}
+
+/* Recharts focuses an SVG layer on tap/click and Chrome draws a box around the whole plot.
+   Keep the ring for keyboard focus only. */
+.recharts-wrapper :focus:not(:focus-visible) { outline: none; }

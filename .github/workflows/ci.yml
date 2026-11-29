@@ -1,0 +1,54 @@
+name: CI
+
+# Validates every push to main and every pull request. No secrets are used. The Supabase
+# client throws at import time when its env vars are undefined, so CI supplies inert
+# placeholders; tests mock all network access and nothing here talks to a real project.
+# Deploys are handled separately by Vercel's Git integration (push to main).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VITE_SUPABASE_URL: https://ci-placeholder.supabase.co
+      VITE_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: ./node_modules/.bin/oxlint
+
+      - name: Type-check
+        run: npx tsc --noEmit -p tsconfig.app.json
+
+      - name: Type-check tests
+        run: npx tsc --noEmit -p tsconfig.test.json
+
+      - name: Unit tests
+        run: npm run test:run
+
+      - name: Build
+        run: npm run build
+
+      - name: Build (public demo, mock data)
+        run: npm run build
+        env:
+          VITE_MOCK_DATA: 'true'

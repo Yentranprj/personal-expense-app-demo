@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Personal Finance">
+  <rect width="512" height="512" rx="112" fill="#047857"/>
+  <g fill="#ffffff">
+    <rect x="120" y="270" width="64" height="110" rx="12"/>
+    <rect x="224" y="190" width="64" height="190" rx="12"/>
+    <rect x="328" y="110" width="64" height="270" rx="12"/>
+  </g>
+</svg>

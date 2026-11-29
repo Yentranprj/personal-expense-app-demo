@@ -1,0 +1,45 @@
+# Environment variables — NEVER commit these
+.env.local
+.env.*.local
+.env
+.env.*
+!.env.local.template
+# Phase 28: staging values belong in .env.staging.local; these two must never hold secrets either
+.env.staging
+supabase/.env
+
+# Supabase
+supabase/.branches
+supabase/.temp
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# OS
+.DS_Store
+e2e/.auth/
+test-results/
+playwright-report/
+e2e/screenshots/
+# Phase 15.4 visual check: amounts, never commit
+.planning/phases/15.4-shared-chip-component-and-colour-semantics/screenshots/
+Design Reference/
+
+# Local Claude Code config and agent worktrees (machine-local)
+.claude/*
+# Cloud sessions load skills from the repo clone; only these skills are shared
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/gsd-extras/
+!.claude/skills/gsd-loop-bridge/
+# Vendored pbakaus/impeccable (Apache-2.0, see its VENDORED.md); the engine binary is never committed
+!.claude/skills/impeccable/
+.claude/skills/impeccable/scripts/bin/
+
+# Vitest cache written by the rtk wrapper
+.vitest/
